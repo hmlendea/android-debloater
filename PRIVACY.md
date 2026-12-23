@@ -27,7 +27,7 @@ Android Debloater is a self-hosted Bash script. The operator downloads and runs 
 The instance operator controls:
 - Local storage, logs, and backups on their host machine
 - ADB transport and authorisation on the target Android device
-- Package selection through script modification
+- Package selection through script modification, and whether Google Play Store is disabled via the optional `--disable-play-store` argument
 - Retention and deletion of any temporary files created during execution
 
 The script sends no telemetry, crash reports, or usage data to the project maintainers. The only external network activity is optional HTTPS downloads of APK files from verified upstream sources (Aurora Store, F-Droid, Fossify, Breezy Weather) when provisioning alternative applications on phones. Operators can disable provisioning by modifying the script or by running it on a device classified as TV.

@@ -13,6 +13,26 @@
 # 3. Uninstalling the apps brings no benefits over disabling them, except for freeing up
 # their storage space. However, on most devices, this shouldn't really matter anyway.
 
+DISABLE_PLAY_STORE=false
+while [[ "$#" -gt 0 ]]; do
+    case "${1}" in
+        --disable-play-store)
+            DISABLE_PLAY_STORE=true
+            ;;
+        --help|-h)
+            printf 'Usage: %s [--disable-play-store]\n' "${0##*/}"
+            printf 'By default, the Google Play Store is left enabled.\n'
+            exit 0
+            ;;
+        *)
+            printf 'Unknown argument: %s\n' "${1}" >&2
+            printf 'Usage: %s [--disable-play-store]\n' "${0##*/}" >&2
+            exit 2
+            ;;
+    esac
+    shift
+done
+
 ADB_DEVICES=$(adb devices | grep -w "device" | grep -v "List")
 
 if [ -z "${ADB_DEVICES}" ]; then
@@ -153,7 +173,9 @@ disable_android_package \
     'com.asus.appmanager'
 
 # App Store
-[ "${DEVICE_TYPE}" = 'Phone' ] && disable_android_package 'com.android.vending'
+if [[ "${DISABLE_PLAY_STORE}" = true && "${DEVICE_TYPE}" = 'Phone' ]]; then
+    disable_android_package 'com.android.vending'
+fi
 disable_android_package \
     'com.sec.android.app.samsungapps'
 
