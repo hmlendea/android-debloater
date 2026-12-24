@@ -223,6 +223,10 @@ disable_android_package \
     'foundation.e.camera' \
     'org.lineageos.snap'
 
+# Carrier System Apps
+disable_android_package \
+    'com.orange.update'
+
 # Chat
 disable_android_package \
     'com.google.android.apps.tachyon' \
