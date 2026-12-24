@@ -1,6 +1,6 @@
 # Configuration
 
-Android Debloater has **no external configuration files, environment variables, or command-line arguments**. All configuration is hard-coded in `android-debloater.sh`.
+Android Debloater has no external configuration files or environment variables. Its package catalogue is hard-coded in `android-debloater.sh`; the `--disable-play-store` command-line flag optionally disables Google Play Store on phones.
 
 ## Hard-Coded Configuration
 
@@ -66,15 +66,16 @@ rm "${PACKAGE_FILE}"
 
 ## Configuration Precedence
 
-Since no external configuration exists, precedence is not applicable. All behaviour is determined by source code.
+The `--disable-play-store` flag opts into disabling Google Play Store; without it, the store is left enabled. All other behaviour is determined by source code.
 
 ## Runtime Overrides
 
 Operators can modify behaviour by:
 
-1. **Editing the script directly** — Primary method
-2. **Setting aliases/wrappers** — e.g., `alias adb='adb -s <serial>'` for device targeting
-3. **Environment manipulation** — `PATH` ordering for `adb`/`wget` selection
+1. **Passing `--disable-play-store`** — Disable Google Play Store on phones
+2. **Editing the script directly** — Change other package or provisioning behaviour
+3. **Setting aliases/wrappers** — e.g., `alias adb='adb -s <serial>'` for device targeting
+4. **Environment manipulation** — `PATH` ordering for `adb`/`wget` selection
 
 ## Desired Configuration Improvements
 

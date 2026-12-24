@@ -60,6 +60,12 @@ chmod +x android-debloater.sh
 ./android-debloater.sh
 ```
 
+The Google Play Store is left enabled by default. To disable it on a phone, pass:
+
+```bash
+./android-debloater.sh --disable-play-store
+```
+
 ### Recovery Commands
 
 Re-enable a package:
@@ -116,7 +122,6 @@ This project is distributed as a single Bash script. No package manager installa
 ```bash
 ./android-debloater.sh --help
 ```
-(Note: The script currently does not implement a `--help` flag; running it without a connected device will exit with an error message.)
 
 ## 🛡️ Privacy and Data
 
